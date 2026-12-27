@@ -6,7 +6,14 @@ const BANK={
 "Sains dan Alam":"OKSIGEN:Gas yang kita hirup untuk bernapas;MATAHARI:Bintang pusat tata surya;BULAN:Satelit alami Bumi;MARS:Planet merah;JUPITER:Planet terbesar;GRAVITASI:Gaya tarik Bumi;JANTUNG:Organ pemompa darah;PARU:Organ pertukaran udara;AKAR:Penyerap air pada tumbuhan;DAUN:Tempat utama fotosintesis;GAJAH:Hewan darat berbelalai;JERAPAH:Hewan berleher sangat panjang;KOMODO:Kadal raksasa asli Indonesia;LEBAH:Serangga penghasil madu;PAUS:Mamalia laut raksasa;ATOM:Partikel penyusun unsur",
 "Basa Jawa":"SEGA:Beras sing wis mateng;BANYU:Sing diombe saben dina;OMAH:Papan kanggo manggon;SEGARA:Banyu asin sing jembar;GENI:Sing panas lan murub;PITIK:Kewan sing kluruk utawa petok;ASU:Kewan sing njegog;KEBO:Kewan sing ngluku sawah;GEDHANG:Woh kuning sing dawa;KLAPA:Woh sing ana santene;SRENGENGE:Sumunar ing wayah awan;REMBULAN:Sumunar ing wayah bengi;SIRAH:Perangan awak paling dhuwur;SIKIL:Kanggo mlaku;MRIPAT:Kanggo ndeleng;KUPING:Kanggo ngrungokake",
 "English":"APPLE:A red or green fruit;WATER:You drink it every day;HOUSE:A place to live in;SCHOOL:A place where students learn;TEACHER:A person who teaches;BOOK:You read it;CHAIR:You sit on it;TABLE:Furniture with a flat top;SUN:It shines in the daytime;MOON:It shines at night;FISH:An animal that swims with fins;BIRD:An animal with feathers;RAIN:Water falling from clouds;GREEN:The color of grass;MOTHER:A female parent;EYE:You see with it"};
-const CATS=Object.keys(BANK),words=c=>BANK[c].split(';').map(s=>{const[a,h]=s.split(':');return{a,h}});
+const pairs=t=>t.split(' ').map(x=>x.split(':'));
+const NUM=['','SATU','DUA','TIGA','EMPAT','LIMA','ENAM','TUJUH','DELAPAN','SEMBILAN','SEPULUH','SEBELAS'];
+const eja=n=>n<12?NUM[n]:n<20?NUM[n-10]+'BELAS':NUM[n/10|0]+'PULUH'+NUM[n%10];
+const EXTRA={'Kosakata':[],'Ibu Kota':[],'Matematika':[]};
+for(const[e,i]of pairs("cat:KUCING dog:ANJING cow:SAPI goat:KAMBING sheep:DOMBA horse:KUDA chicken:AYAM duck:BEBEK fish:IKAN bird:BURUNG snake:ULAR frog:KATAK ant:SEMUT bee:LEBAH mosquito:NYAMUK elephant:GAJAH tiger:HARIMAU lion:SINGA monkey:MONYET rabbit:KELINCI mouse:TIKUS crocodile:BUAYA turtle:PENYU deer:RUSA bear:BERUANG wolf:SERIGALA butterfly:KUPUKUPU spider:LABALABA whale:PAUS shark:HIU rice:NASI water:AIR milk:SUSU salt:GARAM sugar:GULA egg:TELUR meat:DAGING bread:ROTI banana:PISANG mango:MANGGA coconut:KELAPA orange:JERUK grape:ANGGUR watermelon:SEMANGKA pineapple:NANAS onion:BAWANG chili:CABAI corn:JAGUNG potato:KENTANG carrot:WORTEL spinach:BAYAM cucumber:MENTIMUN eggplant:TERONG head:KEPALA hair:RAMBUT eye:MATA nose:HIDUNG ear:TELINGA mouth:MULUT tooth:GIGI tongue:LIDAH neck:LEHER shoulder:BAHU hand:TANGAN finger:JARI foot:KAKI knee:LUTUT stomach:PERUT back:PUNGGUNG heart:JANTUNG blood:DARAH bone:TULANG skin:KULIT sky:LANGIT sun:MATAHARI moon:BULAN star:BINTANG cloud:AWAN rain:HUJAN wind:ANGIN mountain:GUNUNG river:SUNGAI sea:LAUT lake:DANAU forest:HUTAN tree:POHON leaf:DAUN flower:BUNGA root:AKAR stone:BATU sand:PASIR soil:TANAH fire:API house:RUMAH door:PINTU window:JENDELA roof:ATAP floor:LANTAI wall:DINDING table:MEJA chair:KURSI bed:RANJANG pillow:BANTAL blanket:SELIMUT mirror:CERMIN cupboard:LEMARI plate:PIRING spoon:SENDOK fork:GARPU knife:PISAU glass:GELAS broom:SAPU umbrella:PAYUNG bag:TAS shoe:SEPATU shirt:KEMEJA hat:TOPI book:BUKU paper:KERTAS ruler:PENGGARIS teacher:GURU student:MURID doctor:DOKTER farmer:PETANI fisherman:NELAYAN trader:PEDAGANG mother:IBU father:AYAH child:ANAK friend:TEMAN morning:PAGI night:MALAM yesterday:KEMARIN tomorrow:BESOK week:MINGGU year:TAHUN red:MERAH blue:BIRU green:HIJAU yellow:KUNING black:HITAM white:PUTIH big:BESAR small:KECIL long:PANJANG short:PENDEK hot:PANAS cold:DINGIN new:BARU old:LAMA fast:CEPAT slow:LAMBAT happy:SENANG sad:SEDIH eat:MAKAN drink:MINUM sleep:TIDUR walk:BERJALAN read:MEMBACA write:MENULIS")){EXTRA.Kosakata.push({a:i,h:'Bahasa Indonesia dari "'+e+'"'});EXTRA.Kosakata.push({a:e.toUpperCase(),h:'Bahasa Inggris dari "'+i.toLowerCase()+'"'})}
+for(const[n,k]of pairs("Jepang:Tokyo Prancis:Paris Inggris:London Italia:Roma Mesir:Kairo Tiongkok:Beijing Thailand:Bangkok Malaysia:KualaLumpur Filipina:Manila Vietnam:Hanoi Kamboja:PhnomPenh Laos:Vientiane Korea_Selatan:Seoul India:NewDelhi Pakistan:Islamabad Nepal:Kathmandu Iran:Teheran Irak:Baghdad Arab_Saudi:Riyadh Yordania:Amman Lebanon:Beirut Qatar:Doha Turki:Ankara Rusia:Moskow Jerman:Berlin Spanyol:Madrid Portugal:Lisbon Belanda:Amsterdam Belgia:Brussel Swiss:Bern Austria:Wina Yunani:Athena Polandia:Warsawa Swedia:Stockholm Norwegia:Oslo Finlandia:Helsinki Denmark:Kopenhagen Irlandia:Dublin Ceko:Praha Hungaria:Budapest Rumania:Bukares Ukraina:Kyiv Kanada:Ottawa Meksiko:MexicoCity Kuba:Havana Peru:Lima Cile:Santiago Argentina:BuenosAires Kolombia:Bogota Venezuela:Caracas Ekuador:Quito Australia:Canberra Selandia_Baru:Wellington Maroko:Rabat Kenya:Nairobi Ethiopia:AddisAbaba Ghana:Accra Senegal:Dakar Sudan:Khartoum Tunisia:Tunis Uzbekistan:Tashkent Mongolia:Ulanbator Bangladesh:Dhaka")){const neg=n.replace('_',' ');EXTRA['Ibu Kota'].push({a:k.toUpperCase(),h:'Ibu kota '+neg});EXTRA['Ibu Kota'].push({a:n.replace('_','').toUpperCase(),h:'Negara beribu kota '+k.replace(/([a-z])([A-Z])/g,'$1 $2')})}
+for(let x=2;x<=90;x++)for(let y=2;y<=12;y++)for(const[s,v]of[['+',x+y],['-',x-y],['×',x*y]])if(v>0&&v<100&&eja(v).length<=11)EXTRA.Matematika.push({a:eja(v),h:x+' '+s+' '+y+' = ? (huruf)'});
+const CATS=[...Object.keys(BANK),...Object.keys(EXTRA)],words=c=>(EXTRA[c]||BANK[c].split(';').map(s=>{const[a,h]=s.split(':');return{a,h}})).filter(w=>w.a.length>1&&w.a.length<=11);
 function rng(s){return()=>(s=(s*48271)%2147483647)/2147483647}
 function shuffle(a,r=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function fits(g,w,r,c,d){const dr=d,dc=1-d;let cross=0;
@@ -22,6 +29,7 @@ function generate(cat,level){
   const put=(w,y,x,d)=>{for(let i=0;i<w.a.length;i++){const p=[y+d*i,x+(1-d)*i];g[p]=w.a[i];g['d'+d+p]=1}placed.push({...w,r:y,c:x,d})};
   for(const w of shuffle(words(cat),r)){
    if(placed.length>=7)break;
+   if(placed.some(p=>p.a===w.a))continue;
    if(!placed.length){put(w,0,0,0);continue}
    const opts=[];
    for(const p of placed)for(let i=0;i<p.a.length;i++)for(let j=0;j<w.a.length;j++)if(p.a[i]===w.a[j]){
@@ -36,29 +44,29 @@ function generate(cat,level){
  best.sort((a,b)=>a.r-b.r||a.c-b.c);let n=0,last='';
  best.forEach(w=>{const k=w.r+','+w.c;if(k!==last){n++;last=k}w.n=n});
  return best}
-if(typeof module!=='undefined')module.exports={generate,CATS};
+if(typeof module!=='undefined')module.exports={generate,CATS,words};
 else{
-let S={name:'Pemain',coin:100,xp:0,done:{},fill:{},sound:1,dark:0,quiz:0};
+const VER='02';let S={name:'Pemain',coin:100,xp:0,done:{},fill:{},sound:1,dark:0,quiz:0};
 try{Object.assign(S,JSON.parse(localStorage.ktp||'{}'))}catch(e){}
 const save=()=>{try{localStorage.ktp=JSON.stringify(S)}catch(e){}document.body.className=S.dark?'dark':''};
 const app=document.getElementById('app');let ac,G;
 function beep(f){if(!S.sound)return;ac=ac||new AudioContext();const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f;v.gain.value=.08;o.connect(v);v.connect(ac.destination);o.start();o.stop(ac.currentTime+.18)}
-function el(html){app.innerHTML=html;scrollTo(0,0)}
+function el(html,keep){app.className='';app.innerHTML=html;if(!keep)scrollTo(0,0)}
 function on(sel,fn){app.querySelectorAll(sel).forEach((b,i)=>b.onclick=()=>fn(b,i))}
 const head=(t,back)=>`<header><button id="back">Kembali</button><h2>${t}</h2><b>🪙 ${S.coin}</b></header>`;
 const back=fn=>app.querySelector('#back').onclick=()=>{G=null;fn()};
 function home(){save();const n=Object.keys(S.done).length;
  el(`<h1>KIRANA TTS PINTAR</h1><img class="hero" src="assets/kirana-character.png" alt="Kirana">
- <p class="info"><b id="nm"></b> · Level ${1+(S.xp/100|0)} · 🪙 ${S.coin}<br>${n} dari ${CATS.length*15} level selesai</p><progress style="width:100%" max="${CATS.length*15}" value="${n}"></progress>
+ <p class="info"><b id="nm"></b> · Level ${1+(S.xp/100|0)} · 🪙 ${S.coin}<br>${n} dari ${CATS.length*30} level selesai</p><progress style="width:100%" max="${CATS.length*30}" value="${n}"></progress>
  <div class="grid2">${CATS.map(c=>`<button class="cat">TTS ${c}</button>`).join('')}<button id="quiz">Kuis Pintar</button></div>
  <div class="grid2"><button id="ren">Ganti nama</button><button id="snd">Suara ${S.sound?'ON':'OFF'}</button><button id="drk">Mode ${S.dark?'terang':'gelap'}</button><button id="rst">Reset data</button></div>
- <p class="info">Creator: KIRANA CANTIK · Versi 01</p>`);
+ <p class="info">Creator: KIRANA CANTIK · Versi ${VER}</p>`);
  app.querySelector('#nm').textContent=S.name;
  on('.cat',(b,i)=>levels(CATS[i]));on('#quiz',quiz);
  on('#ren',()=>{const v=prompt('Nama pemain',S.name);if(v&&v.trim())S.name=v.trim().slice(0,20);home()});
  on('#snd',()=>{S.sound^=1;home()});on('#drk',()=>{S.dark^=1;home()});
  on('#rst',()=>{if(confirm('Hapus semua progres?')){try{localStorage.removeItem('ktp')}catch(e){}location.reload()}})}
-function levels(c){el(head('TTS '+c)+`<div class="grid2">${Array.from({length:15},(_,i)=>`<button class="lv">Level ${i+1}${S.done[c+i]?' ✅':''}</button>`).join('')}</div>`);
+function levels(c){el(head('TTS '+c)+`<div class="grid2">${Array.from({length:30},(_,i)=>`<button class="lv">Level ${i+1}${S.done[c+i]?' ✅':''}</button>`).join('')}</div>`);
  back(home);on('.lv',(b,i)=>play(c,i))}
 function play(c,l){
  const ws=generate(c,l+1),cells={};let H=0,W=0;
@@ -70,10 +78,10 @@ function draw(){const{ws,cells,H,W,keyOf,id}=G,f=S.fill[id],w=ws[G.a],ks=keyOf(w
   if(!q){b+='<div class="c x"></div>';continue}
   const good=q.ws.some(k=>keyOf(ws[k]).every(z=>f[z]===cells[z].s));
   b+=`<div class="c ${p===ks[G.i]?'cur':good?'ok':ks.includes(p)?'hl':''}" data-p="${p}"><small>${q.n||''}</small>${f[p]||''}</div>`}
- el(head(`${G.c} ${G.l+1}`)+`<div class="board" style="grid-template-columns:repeat(${W},1fr);max-width:${W*44}px">${b}</div>
+ el(head(`${G.c} ${G.l+1}`)+`<div class="board" style="grid-template-columns:repeat(${W},1fr);width:min(100%,${W*44}px,calc((100dvh - 330px)*${W/H}))">${b}</div>
  <div class="clue"><button id="prev">‹</button><p>${w.n} ${w.d?'Menurun':'Mendatar'}: ${w.h} (${w.a.length})</p><button id="next">›</button></div>
  <div class="row"><button class="h">Huruf 🪙10</button><button class="h">Hapus salah 🪙5</button><button class="h">Jawab 🪙30</button></div>
- ${['QWERTYUIOP','ASDFGHJKL','ZXCVBNM⌫'].map(r=>`<div class="row">${[...r].map(k=>`<button class="key">${k}</button>`).join('')}</div>`).join('')}`);
+ ${['QWERTYUIOP','ASDFGHJKL','ZXCVBNM⌫'].map(r=>`<div class="row">${[...r].map(k=>`<button class="key">${k}</button>`).join('')}</div>`).join('')}`,true);app.className='play';
  const G_c=G.c;
  app.querySelector('#back').onclick=()=>{G=null;levels(G_c)};
  on('[data-p]',d=>{const p=d.dataset.p,l=cells[p].ws;if(p===ks[G.i]&&l.length>1)G.a=l.find(k=>k!==G.a);else if(!l.includes(G.a))G.a=l[0];G.i=keyOf(ws[G.a]).indexOf(p);draw()});
@@ -95,12 +103,12 @@ function after(){const f=S.fill[G.id],win=Object.keys(G.cells).every(p=>f[p]===G
  if(win){beep(880);const first=!S.done[G.id];if(first){S.done[G.id]=1;S.coin+=20;S.xp+=25;save()}
   const c=G.c;G=null;el(`<h1>Hebat, level selesai!</h1><img class="hero" src="assets/kirana-character.png" alt="Kirana senang"><p class="info">${first?'+20 koin dan +25 XP':'Level ini sudah pernah selesai'}</p><button class="opt" id="ok">Pilih level lain</button>`);on('#ok',()=>levels(c))}
  else if(G.keyOf(G.ws[G.a]).every(p=>f[p]===G.cells[p].s))beep(660)}
-function quiz(){const c=CATS[Math.random()*CATS.length|0],four=shuffle(words(c)).slice(0,4),q=four[0],o=shuffle(four);
+function quiz(){const c=CATS[Math.random()*CATS.length|0],four=[...new Map(shuffle(words(c)).map(w=>[w.a,w])).values()].slice(0,4),q=four[0],o=shuffle(four);
  el(head('Kuis '+c)+`<p class="clue">${q.h}</p>${o.map(x=>`<button class="opt a">${x.a}</button>`).join('')}<p class="info" id="res">Skor benar: ${S.quiz}</p>`);
  back(home);let done=0;
  on('.a',(b,i)=>{if(done)return;done=1;const ok=o[i]===q;if(ok){S.quiz++;S.coin+=2;beep(660)}else beep(200);save();
   app.querySelector('#res').innerHTML=`${ok?'Benar! +2 koin':'Salah. Jawabannya '+q.a}<br><button id="nx">Soal berikutnya</button>`;on('#nx',quiz)})}
 addEventListener('keydown',e=>{if(!G)return;if(e.key==='Backspace')type('⌫');else if(/^[a-z]$/i.test(e.key))type(e.key.toUpperCase())});
 home();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 }
