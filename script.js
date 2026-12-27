@@ -46,12 +46,12 @@ function generate(cat,level){
  return best}
 if(typeof module!=='undefined')module.exports={generate,CATS,words};
 else{
-const VER='02';let S={name:'Pemain',coin:100,xp:0,done:{},fill:{},sound:1,dark:0,quiz:0};
+const VER='03';let S={name:'Pemain',coin:100,xp:0,done:{},fill:{},sound:1,dark:0,quiz:0};
 try{Object.assign(S,JSON.parse(localStorage.ktp||'{}'))}catch(e){}
 const save=()=>{try{localStorage.ktp=JSON.stringify(S)}catch(e){}document.body.className=S.dark?'dark':''};
 const app=document.getElementById('app');let ac,G;
 function beep(f){if(!S.sound)return;ac=ac||new AudioContext();const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f;v.gain.value=.08;o.connect(v);v.connect(ac.destination);o.start();o.stop(ac.currentTime+.18)}
-function el(html,keep){app.className='';app.innerHTML=html;if(!keep)scrollTo(0,0)}
+function el(html,keep){app.innerHTML=html;if(!keep)scrollTo(0,0)}
 function on(sel,fn){app.querySelectorAll(sel).forEach((b,i)=>b.onclick=()=>fn(b,i))}
 const head=(t,back)=>`<header><button id="back">Kembali</button><h2>${t}</h2><b>🪙 ${S.coin}</b></header>`;
 const back=fn=>app.querySelector('#back').onclick=()=>{G=null;fn()};
@@ -59,29 +59,29 @@ function home(){save();const n=Object.keys(S.done).length;
  el(`<h1>KIRANA TTS PINTAR</h1><img class="hero" src="assets/kirana-character.png" alt="Kirana">
  <p class="info"><b id="nm"></b> · Level ${1+(S.xp/100|0)} · 🪙 ${S.coin}<br>${n} dari ${CATS.length*30} level selesai</p><progress style="width:100%" max="${CATS.length*30}" value="${n}"></progress>
  <div class="grid2">${CATS.map(c=>`<button class="cat">TTS ${c}</button>`).join('')}<button id="quiz">Kuis Pintar</button></div>
- <div class="grid2"><button id="ren">Ganti nama</button><button id="snd">Suara ${S.sound?'ON':'OFF'}</button><button id="drk">Mode ${S.dark?'terang':'gelap'}</button><button id="rst">Reset data</button></div>
+ <div class="grid2"><button id="ren">Ganti nama</button><button id="snd">Suara ${S.sound?'ON':'OFF'}</button><button id="drk">Mode ${S.dark?'terang':'gelap'}</button><button id="rst">Reset data</button><button id="x1">Catatan Kirana</button><button id="x2">Suara Kirana</button><button id="x3">Pilihan lagu</button><button id="x4">Sinkron Gist</button><button id="x5">Info Game</button></div>
  <p class="info">Creator: KIRANA CANTIK · Versi ${VER}</p>`);
- app.querySelector('#nm').textContent=S.name;
+ app.querySelector('#nm').textContent=S.name;extras();
  on('.cat',(b,i)=>levels(CATS[i]));on('#quiz',quiz);
  on('#ren',()=>{const v=prompt('Nama pemain',S.name);if(v&&v.trim())S.name=v.trim().slice(0,20);home()});
  on('#snd',()=>{S.sound^=1;home()});on('#drk',()=>{S.dark^=1;home()});
- on('#rst',()=>{if(confirm('Hapus semua progres?')){try{localStorage.removeItem('ktp')}catch(e){}location.reload()}})}
+ on('#rst',()=>{if(confirm('Hapus semua progres?')){try{['ktp','ktpRec','ktpTok'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}})}
 function levels(c){el(head('TTS '+c)+`<div class="grid2">${Array.from({length:30},(_,i)=>`<button class="lv">Level ${i+1}${S.done[c+i]?' ✅':''}</button>`).join('')}</div>`);
  back(home);on('.lv',(b,i)=>play(c,i))}
 function play(c,l){
  const ws=generate(c,l+1),cells={};let H=0,W=0;
  ws.forEach((w,k)=>{for(let i=0;i<w.a.length;i++){const y=w.r+w.d*i,x=w.c+(1-w.d)*i,p=y+'_'+x;cells[p]=cells[p]||{s:w.a[i],ws:[]};cells[p].ws.push(k);if(!i)cells[p].n=w.n;H=Math.max(H,y+1);W=Math.max(W,x+1)}});
  const keyOf=w=>Array.from({length:w.a.length},(_,i)=>(w.r+w.d*i)+'_'+(w.c+(1-w.d)*i));
- G={c,l,ws,cells,H,W,keyOf,a:0,i:0,id:c+l};S.fill[G.id]=S.fill[G.id]||{};draw()}
+ G={c,l,ws,cells,H,W,keyOf,a:0,i:0,id:c+l};S.fill[G.id]=S.fill[G.id]||{};draw();say('mulai')}
 function draw(){const{ws,cells,H,W,keyOf,id}=G,f=S.fill[id],w=ws[G.a],ks=keyOf(w);
  let b='';for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y+'_'+x,q=cells[p];
   if(!q){b+='<div class="c x"></div>';continue}
   const good=q.ws.some(k=>keyOf(ws[k]).every(z=>f[z]===cells[z].s));
   b+=`<div class="c ${p===ks[G.i]?'cur':good?'ok':ks.includes(p)?'hl':''}" data-p="${p}"><small>${q.n||''}</small>${f[p]||''}</div>`}
- el(head(`${G.c} ${G.l+1}`)+`<div class="board" style="grid-template-columns:repeat(${W},1fr);width:min(100%,${W*44}px,calc((100dvh - 330px)*${W/H}))">${b}</div>
+ el(head(`${G.c} ${G.l+1}`)+`<div class="board" style="grid-template-columns:repeat(${W},1fr);max-width:${W*44}px">${b}</div>
  <div class="clue"><button id="prev">‹</button><p>${w.n} ${w.d?'Menurun':'Mendatar'}: ${w.h} (${w.a.length})</p><button id="next">›</button></div>
  <div class="row"><button class="h">Huruf 🪙10</button><button class="h">Hapus salah 🪙5</button><button class="h">Jawab 🪙30</button></div>
- ${['QWERTYUIOP','ASDFGHJKL','ZXCVBNM⌫'].map(r=>`<div class="row">${[...r].map(k=>`<button class="key">${k}</button>`).join('')}</div>`).join('')}`,true);app.className='play';
+ ${['QWERTYUIOP','ASDFGHJKL','ZXCVBNM⌫'].map(r=>`<div class="row">${[...r].map(k=>`<button class="key">${k}</button>`).join('')}</div>`).join('')}`,true);
  const G_c=G.c;
  app.querySelector('#back').onclick=()=>{G=null;levels(G_c)};
  on('[data-p]',d=>{const p=d.dataset.p,l=cells[p].ws;if(p===ks[G.i]&&l.length>1)G.a=l.find(k=>k!==G.a);else if(!l.includes(G.a))G.a=l[0];G.i=keyOf(ws[G.a]).indexOf(p);draw()});
@@ -100,14 +100,53 @@ function help(t){const f=S.fill[G.id],ks=G.keyOf(G.ws[G.a]),cost=[10,5,30][t];
  S.coin-=cost;target.forEach(p=>t===1?delete f[p]:f[p]=G.cells[p].s);after()}
 function after(){const f=S.fill[G.id],win=Object.keys(G.cells).every(p=>f[p]===G.cells[p].s);
  save();draw();
- if(win){beep(880);const first=!S.done[G.id];if(first){S.done[G.id]=1;S.coin+=20;S.xp+=25;save()}
+ if(win){beep(880);say('menang');const first=!S.done[G.id];if(first){S.done[G.id]=1;S.coin+=20;S.xp+=25;save()}
   const c=G.c;G=null;el(`<h1>Hebat, level selesai!</h1><img class="hero" src="assets/kirana-character.png" alt="Kirana senang"><p class="info">${first?'+20 koin dan +25 XP':'Level ini sudah pernah selesai'}</p><button class="opt" id="ok">Pilih level lain</button>`);on('#ok',()=>levels(c))}
- else if(G.keyOf(G.ws[G.a]).every(p=>f[p]===G.cells[p].s))beep(660)}
+ else if(G.keyOf(G.ws[G.a]).every(p=>f[p]===G.cells[p].s)){beep(660);say('benar')}}
 function quiz(){const c=CATS[Math.random()*CATS.length|0],four=[...new Map(shuffle(words(c)).map(w=>[w.a,w])).values()].slice(0,4),q=four[0],o=shuffle(four);
  el(head('Kuis '+c)+`<p class="clue">${q.h}</p>${o.map(x=>`<button class="opt a">${x.a}</button>`).join('')}<p class="info" id="res">Skor benar: ${S.quiz}</p>`);
  back(home);let done=0;
  on('.a',(b,i)=>{if(done)return;done=1;const ok=o[i]===q;if(ok){S.quiz++;S.coin+=2;beep(660)}else beep(200);save();
   app.querySelector('#res').innerHTML=`${ok?'Benar! +2 koin':'Salah. Jawabannya '+q.a}<br><button id="nx">Soal berikutnya</button>`;on('#nx',quiz)})}
+const DEF={mulai:'Semangat, ayo belajar!;Halo, ayo main bersama Kirana!',benar:'Kamu hebat!;Pintar sekali!',menang:'Selamat, kamu juara!'};
+const rec=()=>{try{return JSON.parse(localStorage.ktpRec||'{}')}catch(e){return{}}};
+function say(k){if(!S.sound)return;const a=rec()[k];if(a){new Audio(a).play().catch(()=>{});return}
+ if(!window.speechSynthesis)return;const t=((S.voice||{})[k]||DEF[k]).split(';'),u=new SpeechSynthesisUtterance(t[Math.random()*t.length|0]);u.lang='id-ID';u.pitch=1.5;speechSynthesis.cancel();speechSynthesis.speak(u)}
+const SONGS={'Ceria':[523,659,784,659,880,784,659,587],'Santai':[392,440,523,440,392,330,294,330],'Semangat':[523,523,784,784,698,659,587,784]};
+let timer,step=0,file;
+function music(){clearInterval(timer);if(file)file.pause();
+ if(S.song==='File saya'&&file){file.play().catch(()=>{});return}
+ const m=SONGS[S.song];if(!m)return;ac=ac||new AudioContext();ac.resume();
+ timer=setInterval(()=>{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=m[step++%m.length];v.gain.setValueAtTime(.05,t);v.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(v);v.connect(ac.destination);o.start();o.stop(t+.36)},380)}
+addEventListener('pointerdown',music,{once:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInterval(timer);if(file)file.pause()}else music()});
+function page(t,h){el(head(t)+h);back(home)}
+function songs(){page('Pilihan lagu',['Mati',...Object.keys(SONGS),'File saya'].map(n=>`<button class="opt s">${n}${(S.song||'Mati')===n?' ✅':''}</button>`).join('')+'<p class="info">Lagu dari HP (berlaku sampai game ditutup):</p><input type="file" id="f" accept="audio/*">');
+ on('.s',b=>{const n=b.textContent.replace(' ✅','');if(n==='File saya'&&!file)return alert('Pilih file lagu dulu.');S.song=n;save();music();songs()});
+ app.querySelector('#f').onchange=e=>{const x=e.target.files[0];if(!x)return;if(file)file.pause();file=new Audio(URL.createObjectURL(x));file.loop=true;S.song='File saya';save();music();songs()}}
+function notes(){page('Catatan Kirana','<textarea id="n" rows="14" placeholder="Tulis catatanmu di sini"></textarea><p class="info">Tersimpan otomatis</p>');
+ const n=app.querySelector('#n');n.value=S.notes||'';n.oninput=()=>{S.notes=n.value;save()}}
+function info(){page('Info Game',`<img class="hero" src="assets/kirana-character.png" alt="Kirana"><p class="info">KIRANA TTS PINTAR versi ${VER}<br>Game dibuat oleh <b>KIRANA CANTIK</b><br><br>Kritik dan saran: 085604987866</p><a class="opt" href="https://wa.me/6285604987866" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>`)}
+function voice(){const L={mulai:'Saat mulai level',benar:'Saat kata benar',menang:'Saat menang'},r=rec();
+ page('Suara Kirana','<p class="info">Edit kalimat (pisahkan dengan ;) atau rekam suaramu, maksimal 4 detik. Rekaman menggantikan kalimat.</p>'+Object.keys(L).map(k=>`<p><b>${L[k]}</b>${r[k]?' (pakai rekaman)':''}</p><textarea data-k="${k}" rows="2"></textarea><div class="row"><button class="t" value="${k}">Coba</button><button class="m" value="${k}">Rekam</button><button class="d" value="${k}">Hapus rekaman</button></div>`).join(''));
+ app.querySelectorAll('[data-k]').forEach(a=>{const k=a.dataset.k;a.value=(S.voice||{})[k]||DEF[k];a.oninput=()=>{(S.voice=S.voice||{})[k]=a.value.trim();save()}});
+ on('.t',b=>S.sound?say(b.value):alert('Suara sedang OFF.'));
+ on('.d',b=>{const x=rec();delete x[b.value];localStorage.ktpRec=JSON.stringify(x);voice()});
+ on('.m',async b=>{try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),m=new MediaRecorder(st),c=[];b.textContent='Merekam...';b.disabled=true;
+  m.ondataavailable=e=>c.push(e.data);m.onstop=()=>{st.getTracks().forEach(t=>t.stop());const fr=new FileReader();fr.onload=()=>{try{const x=rec();x[b.value]=fr.result;localStorage.ktpRec=JSON.stringify(x)}catch(e){alert('Penyimpanan penuh.')}if(b.isConnected)voice()};fr.readAsDataURL(new Blob(c,{type:m.mimeType}))};
+  m.start();setTimeout(()=>m.stop(),4000)}catch(e){alert('Mikrofon tidak bisa dipakai. Izinkan mikrofon dan buka lewat HTTPS.')}})}
+const FN='kirana-tts.json';
+async function api(path,opt={}){const r=await fetch('https://api.github.com/gists'+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+localStorage.ktpTok,Accept:'application/vnd.github+json'}});if(!r.ok)throw Error(r.status===401?'Token salah atau kedaluwarsa':'GitHub menolak ('+r.status+')');return r.json()}
+const findId=async()=>((await api('?per_page=100')).find(g=>g.files[FN])||{}).id;
+function sync(){page('Sinkron GitHub Gist','<p class="info">Isi token GitHub dengan izin <b>gist</b> saja. Token hanya disimpan di HP ini.</p><input type="password" id="tk" placeholder="Token GitHub" style="width:100%;padding:12px"><button class="opt g">Simpan ke Gist</button><button class="opt g">Ambil dari Gist</button><button class="opt g">Hapus token</button><p class="info" id="st"></p>');
+ const tk=app.querySelector('#tk'),st=app.querySelector('#st');tk.value=localStorage.ktpTok||'';
+ on('.g',async(b,i)=>{if(i===2){delete localStorage.ktpTok;tk.value='';st.textContent='Token dihapus.';return}
+  if(!tk.value.trim())return st.textContent='Isi token dulu.';localStorage.ktpTok=tk.value.trim();st.textContent='Memproses...';
+  try{const id=await findId();
+   if(i===0){await api(id?'/'+id:'',{method:id?'PATCH':'POST',body:JSON.stringify({description:'Data KIRANA TTS PINTAR',public:false,files:{[FN]:{content:JSON.stringify(S)}}})});st.textContent='Data tersimpan di Gist.'}
+   else{if(!id)return st.textContent='Belum ada data di Gist.';const d=JSON.parse((await api('/'+id)).files[FN].content);if(!confirm('Ganti data di HP ini dengan data Gist?'))return st.textContent='Dibatalkan.';Object.assign(S,d);save();music();st.textContent='Data berhasil diambil.'}
+  }catch(e){st.textContent='Gagal: '+e.message}})}
+function extras(){on('#x1',notes);on('#x2',voice);on('#x3',songs);on('#x4',sync);on('#x5',info)}
 addEventListener('keydown',e=>{if(!G)return;if(e.key==='Backspace')type('⌫');else if(/^[a-z]$/i.test(e.key))type(e.key.toUpperCase())});
 home();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
